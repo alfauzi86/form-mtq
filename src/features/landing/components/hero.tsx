@@ -5,11 +5,10 @@ import { Button } from "@/components/ui/button";
 import { kegiatan } from "@/config/kegiatan";
 import { formatTanggal } from "@/lib/utils";
 
-import { landingContent } from "../content";
+import type { LandingContent } from "../schema";
 import { Countdown } from "./countdown";
 
-export function Hero() {
-  const { hero } = landingContent;
+export function Hero({ hero }: { hero: LandingContent["hero"] }) {
 
   return (
     <section className="relative overflow-hidden bg-hero-pattern text-white">

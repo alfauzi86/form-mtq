@@ -2,10 +2,9 @@ import { ChevronDown } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/section-heading";
 
-import { landingContent } from "../content";
+import type { LandingContent } from "../schema";
 
-export function Faq() {
-  const { faq } = landingContent;
+export function Faq({ faq }: { faq: LandingContent["faq"] }) {
 
   return (
     <section id="faq" className="mx-auto w-full max-w-4xl px-4 pb-20 sm:px-6">

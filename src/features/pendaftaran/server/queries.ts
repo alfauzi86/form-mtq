@@ -51,7 +51,7 @@ export async function getPendaftaranByToken(
       sekolah: true,
       status: true,
       createdAt: true,
-      cabang: { select: { nama: true, kelompok: true } },
+      cabang: { select: { nama: true, kategori: { select: { nama: true } } } },
     },
   });
 
@@ -60,6 +60,6 @@ export async function getPendaftaranByToken(
   return {
     ...row,
     cabangNama: row.cabang.nama,
-    cabangKelompok: row.cabang.kelompok,
+    cabangKelompok: row.cabang.kategori.nama,
   };
 }

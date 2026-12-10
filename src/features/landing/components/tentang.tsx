@@ -2,10 +2,9 @@ import { CheckCircle2 } from "lucide-react";
 
 import { SectionHeading } from "@/components/shared/section-heading";
 
-import { landingContent } from "../content";
+import type { LandingContent } from "../schema";
 
-export function Tentang() {
-  const { tentang } = landingContent;
+export function Tentang({ tentang }: { tentang: LandingContent["tentang"] }) {
 
   return (
     <section id="tentang" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">

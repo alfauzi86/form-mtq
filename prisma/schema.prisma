@@ -10,24 +10,41 @@ datasource db {
   provider = "sqlite"
 }
 
-/// Cabang lomba yang bisa dipilih pendaftar.
-/// `kuota` dan `terpakai` dipakai untuk pembatasan kuota secara atomik di server.
-model CabangLomba {
+/// Kategori/kelompok cabang lomba. Dikelola lewat halaman admin.
+model KategoriLomba {
   id        Int      @id @default(autoincrement())
-  kode      String   @unique
+  nama      String   @unique
   slug      String   @unique
-  nama      String
-  kelompok  String
-  deskripsi String
-  kuota     Int
-  terpakai  Int      @default(0)
-  aktif     Boolean  @default(true)
   urutan    Int      @default(0)
+  aktif     Boolean  @default(true)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  cabang CabangLomba[]
+
+  @@index([aktif, urutan])
+}
+
+/// Cabang lomba yang bisa dipilih pendaftar.
+/// `kuota` dan `terpakai` dipakai untuk pembatasan kuota secara atomik di server.
+model CabangLomba {
+  id         Int      @id @default(autoincrement())
+  kode       String   @unique
+  slug       String   @unique
+  nama       String
+  kategoriId Int
+  kategori   KategoriLomba @relation(fields: [kategoriId], references: [id])
+  deskripsi  String
+  kuota      Int
+  terpakai   Int      @default(0)
+  aktif      Boolean  @default(true)
+  urutan     Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
   pendaftaran Pendaftaran[]
 
+  @@index([kategoriId])
   @@index([aktif, urutan])
 }
 
@@ -55,7 +72,9 @@ model Pendaftaran {
   sekolah        String?
   cabangId       Int
   cabang         CabangLomba @relation(fields: [cabangId], references: [id])
-  status         String   @default("TERDAFTAR") // placeholder: TERDAFTAR | TERVERIFIKASI | DITOLAK
+  status         String   @default("TERDAFTAR") // TERDAFTAR | TERVERIFIKASI | DITOLAK
+  daftarUlang    Boolean  @default(false)
+  daftarUlangAt  DateTime?
   catatan        String?
   ipHash         String?
   userAgent      String?
@@ -64,6 +83,20 @@ model Pendaftaran {
 
   @@index([cabangId])
   @@index([createdAt])
+  @@index([status])
+  @@index([daftarUlang])
+  @@index([kecamatanKode])
+}
+
+/// Satu-satunya akun admin. Password disimpan sebagai hash scrypt.
+model Admin {
+  id                Int      @id @default(autoincrement())
+  username          String   @unique
+  passwordHash      String
+  passwordUpdatedAt DateTime @default(now())
+  lastLoginAt       DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 }
 
 /// Rate limit berbasis database supaya tetap bekerja di serverless (banyak instance).

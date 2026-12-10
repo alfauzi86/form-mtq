@@ -7,7 +7,15 @@ import { Button } from "@/components/ui/button";
 import type { CabangRingkas } from "@/features/pendaftaran/server/cabang";
 import { cn, formatAngka } from "@/lib/utils";
 
-export function DaftarCabang({ cabang }: { cabang: CabangRingkas[] }) {
+import type { LandingContent } from "../schema";
+
+export function DaftarCabang({
+  cabang,
+  content,
+}: {
+  cabang: CabangRingkas[];
+  content: LandingContent["cabang"];
+}) {
   const kelompok = new Map<string, CabangRingkas[]>();
   for (const item of cabang) {
     const list = kelompok.get(item.kelompok) ?? [];
@@ -23,9 +31,9 @@ export function DaftarCabang({ cabang }: { cabang: CabangRingkas[] }) {
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="Cabang perlombaan"
-            judul="Pilih cabang yang sesuai"
-            deskripsi="Kuota diperbarui secara langsung. Cabang yang sudah penuh tidak dapat dipilih saat mendaftar."
+            eyebrow={content.eyebrow}
+            judul={content.judul}
+            deskripsi={content.deskripsi}
           />
           <Button asChild variant="outline" className="shrink-0">
             <Link href="/pendaftaran">

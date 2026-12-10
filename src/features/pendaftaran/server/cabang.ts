@@ -4,7 +4,10 @@ export type CabangAktif = {
   id: number;
   kode: string;
   nama: string;
+  kategoriId: number;
+  /** Nama kategori, dipertahankan dengan nama lama agar komponen tidak berubah. */
   kelompok: string;
+  kategoriUrutan: number;
   deskripsi: string;
   kuota: number;
   terpakai: number;
@@ -14,13 +17,18 @@ export type CabangAktif = {
 
 export async function getCabangAktif(): Promise<CabangAktif[]> {
   const rows = await prisma.cabangLomba.findMany({
-    where: { aktif: true },
-    orderBy: [{ urutan: "asc" }, { nama: "asc" }],
+    where: { aktif: true, kategori: { aktif: true } },
+    orderBy: [
+      { kategori: { urutan: "asc" } },
+      { urutan: "asc" },
+      { nama: "asc" },
+    ],
     select: {
       id: true,
       kode: true,
       nama: true,
-      kelompok: true,
+      kategoriId: true,
+      kategori: { select: { nama: true, urutan: true } },
       deskripsi: true,
       kuota: true,
       terpakai: true,
@@ -29,13 +37,26 @@ export async function getCabangAktif(): Promise<CabangAktif[]> {
 
   return rows.map((row) => {
     const sisa = Math.max(0, row.kuota - row.terpakai);
-    return { ...row, sisa, penuh: sisa <= 0 };
+    return {
+      id: row.id,
+      kode: row.kode,
+      nama: row.nama,
+      kategoriId: row.kategoriId,
+      kelompok: row.kategori.nama,
+      kategoriUrutan: row.kategori.urutan,
+      deskripsi: row.deskripsi,
+      kuota: row.kuota,
+      terpakai: row.terpakai,
+      sisa,
+      penuh: sisa <= 0,
+    };
   });
 }
 
 export type CabangRingkas = {
   id: number;
   nama: string;
+  kategoriId: number;
   kelompok: string;
   deskripsi: string;
   kuota: number;
@@ -48,6 +69,7 @@ export async function getCabangRingkas(): Promise<CabangRingkas[]> {
   return rows.map((row) => ({
     id: row.id,
     nama: row.nama,
+    kategoriId: row.kategoriId,
     kelompok: row.kelompok,
     deskripsi: row.deskripsi,
     kuota: row.kuota,

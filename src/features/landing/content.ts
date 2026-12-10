@@ -1,12 +1,14 @@
 import { kegiatan } from "@/config/kegiatan";
 import { site } from "@/config/site";
 
+import type { IdentitasSitus, LandingContent } from "./schema";
+
 /**
- * Seluruh teks landing page ada di sini (placeholder).
- * Nantinya modul ini bisa diganti sumber datanya (database/admin) tanpa
- * mengubah komponen tampilan.
+ * Nilai awal konten landing page. Admin dapat mengubah semua teks ini dari
+ * /admin/konten; nilai di sini dipakai sebagai fallback jika database belum
+ * memiliki pengaturan konten.
  */
-export const landingContent = {
+export const landingContentDefaults: LandingContent = {
   hero: {
     badge: `Pendaftaran online dibuka · ${kegiatan.tahun}`,
     judul: "Musabaqah Tilawatil Qur'an",
@@ -48,9 +50,15 @@ export const landingContent = {
       },
     ],
   },
+  cabang: {
+    eyebrow: "Cabang perlombaan",
+    judul: "Pilih cabang yang sesuai",
+    deskripsi:
+      "Kuota diperbarui secara langsung. Cabang yang sudah penuh tidak dapat dipilih saat mendaftar.",
+  },
   jadwal: {
     eyebrow: "Jadwal kegiatan",
-    judul: "Tahapan MTQ " + kegiatan.tahun,
+    judul: `Tahapan MTQ ${kegiatan.tahun}`,
     deskripsi:
       "Jadwal berikut masih bersifat sementara dan dapat berubah. Pantau pengumuman resmi panitia.",
     items: [
@@ -133,4 +141,11 @@ export const landingContent = {
       "Siapkan NIK dan data pribadi Anda. Proses pendaftaran hanya membutuhkan beberapa menit.",
     tombol: "Daftar Sekarang",
   },
-} as const;
+};
+
+export const identitasSitusDefaults = {
+  nama: site.nama,
+  deskripsi: site.deskripsi,
+  kontak: { ...site.kontak },
+  sosial: { ...site.sosial },
+} satisfies IdentitasSitus;

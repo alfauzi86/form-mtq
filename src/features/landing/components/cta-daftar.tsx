@@ -3,10 +3,9 @@ import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-import { landingContent } from "../content";
+import type { LandingContent } from "../schema";
 
-export function CtaDaftar() {
-  const { cta } = landingContent;
+export function CtaDaftar({ cta }: { cta: LandingContent["cta"] }) {
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6">

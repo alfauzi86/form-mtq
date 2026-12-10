@@ -1,9 +1,8 @@
 import { SectionHeading } from "@/components/shared/section-heading";
 
-import { landingContent } from "../content";
+import type { LandingContent } from "../schema";
 
-export function Jadwal() {
-  const { jadwal } = landingContent;
+export function Jadwal({ jadwal }: { jadwal: LandingContent["jadwal"] }) {
 
   return (
     <section id="jadwal" className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">

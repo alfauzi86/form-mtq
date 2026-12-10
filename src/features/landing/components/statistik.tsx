@@ -1,20 +1,20 @@
 import { formatAngka } from "@/lib/utils";
 
-import { landingContent } from "../content";
+import type { LandingContent } from "../schema";
 
 export function Statistik({
+  statistik,
   jumlahCabang,
   totalKuota,
   sisaKuota,
   jumlahKecamatan,
 }: {
+  statistik: LandingContent["statistik"];
   jumlahCabang: number;
   totalKuota: number;
   sisaKuota: number;
   jumlahKecamatan: number;
 }) {
-  const { statistik } = landingContent;
-
   const items = [
     { label: statistik.cabang, value: formatAngka(jumlahCabang) },
     { label: statistik.kuota, value: formatAngka(totalKuota) },

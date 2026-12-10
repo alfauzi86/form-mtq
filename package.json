@@ -13,10 +13,12 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
+    "admin:init": "tsx scripts/admin-init.ts",
     "db:studio": "prisma studio",
     "data:wilayah": "tsx scripts/fetch-wilayah.ts",
     "db:push:turso": "tsx scripts/push-turso.ts",
     "test:smoke": "tsx scripts/smoke-test.ts",
+    "test:admin": "tsx scripts/admin-e2e.ts",
     "test:e2e": "tsx scripts/e2e.ts"
   },
   "dependencies": {

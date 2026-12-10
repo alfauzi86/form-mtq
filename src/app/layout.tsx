@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { Amiri, Plus_Jakarta_Sans } from "next/font/google";
 
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
 import { kegiatan } from "@/config/kegiatan";
 import { site } from "@/config/site";
 
@@ -24,7 +22,7 @@ const amiri = Amiri({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_URL ?? "http://localhost:3000"),
   title: {
-    default: `Pendaftaran ${kegiatan.singkatan} ${kegiatan.tahun} – ${kegiatan.tingkat}`,
+    default: `Pendaftaran ${kegiatan.singkatan} ${kegiatan.tahun} - ${kegiatan.tingkat}`,
     template: `%s | ${kegiatan.singkatan} ${kegiatan.tingkat} ${kegiatan.tahun}`,
   },
   description: site.deskripsi,
@@ -38,24 +36,21 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    title: `Pendaftaran ${kegiatan.singkatan} ${kegiatan.tahun} – ${kegiatan.tingkat}`,
+    title: `Pendaftaran ${kegiatan.singkatan} ${kegiatan.tahun} - ${kegiatan.tingkat}`,
     description: site.deskripsi,
     siteName: site.nama,
   },
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html
-      lang="id"
-      className={`${jakarta.variable} ${amiri.variable} h-full`}
-    >
-      <body className="flex min-h-full flex-col">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-      </body>
+    <html lang="id" className={`${jakarta.variable} ${amiri.variable} h-full`}>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
