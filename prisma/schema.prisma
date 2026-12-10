@@ -1,0 +1,84 @@
+// Skema database MTQ Kabupaten Kediri
+// SQLite lokal (file:./prisma/dev.db) maupun Turso (libsql://) memakai skema yang sama.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+/// Cabang lomba yang bisa dipilih pendaftar.
+/// `kuota` dan `terpakai` dipakai untuk pembatasan kuota secara atomik di server.
+model CabangLomba {
+  id        Int      @id @default(autoincrement())
+  kode      String   @unique
+  slug      String   @unique
+  nama      String
+  kelompok  String
+  deskripsi String
+  kuota     Int
+  terpakai  Int      @default(0)
+  aktif     Boolean  @default(true)
+  urutan    Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pendaftaran Pendaftaran[]
+
+  @@index([aktif, urutan])
+}
+
+/// Satu baris = satu peserta. NIK hanya boleh dipakai sekali (nikHash unik).
+model Pendaftaran {
+  id             Int      @id @default(autoincrement())
+  kode           String   @unique // contoh: MTQ-2028-000123
+  token          String   @unique // token akses halaman sukses & PDF
+  idempotencyKey String?  @unique // mencegah submit ganda / retry jaringan
+  nikHash        String   @unique // SHA-256(NIK + pepper), untuk cek duplikat
+  nikEnc         String // NIK terenkripsi AES-256-GCM
+  nikMasked      String
+  nama           String
+  jenisKelamin   String // "L" | "P"
+  tempatLahir    String
+  tanggalLahir   DateTime
+  noHp           String
+  email          String?
+  alamat         String
+  kecamatanKode  String
+  kecamatanNama  String
+  desaKode       String?
+  desaNama       String
+  desaManual     Boolean  @default(false)
+  sekolah        String?
+  cabangId       Int
+  cabang         CabangLomba @relation(fields: [cabangId], references: [id])
+  status         String   @default("TERDAFTAR") // placeholder: TERDAFTAR | TERVERIFIKASI | DITOLAK
+  catatan        String?
+  ipHash         String?
+  userAgent      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([cabangId])
+  @@index([createdAt])
+}
+
+/// Rate limit berbasis database supaya tetap bekerja di serverless (banyak instance).
+model RateLimit {
+  key       String   @id // "<bucket>:<windowStart>"
+  count     Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+/// Placeholder pengaturan konten yang nantinya bisa diubah lewat admin.
+model Pengaturan {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}

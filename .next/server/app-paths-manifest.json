@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "app/_global-error/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/pendaftaran/[token]/pdf/route": "app/api/pendaftaran/[token]/pdf/route.js",
+  "/api/pendaftaran/route": "app/api/pendaftaran/route.js",
+  "/favicon.ico/route": "app/favicon.ico/route.js",
+  "/page": "app/page.js",
+  "/pendaftaran/page": "app/pendaftaran/page.js",
+  "/pendaftaran/sukses/[token]/page": "app/pendaftaran/sukses/[token]/page.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js"
+}

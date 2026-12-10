@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/pendaftaran/[token]/pdf/route": "/api/pendaftaran/[token]/pdf",
+  "/api/pendaftaran/route": "/api/pendaftaran",
+  "/favicon.ico/route": "/favicon.ico",
+  "/page": "/",
+  "/pendaftaran/page": "/pendaftaran",
+  "/pendaftaran/sukses/[token]/page": "/pendaftaran/sukses/[token]",
+  "/robots.txt/route": "/robots.txt",
+  "/sitemap.xml/route": "/sitemap.xml"
+}
